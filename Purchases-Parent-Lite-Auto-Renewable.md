@@ -2,7 +2,7 @@ Welcome to the Parent-Lite wiki!
 
 v1.0.1 has AutoRenewable purchases.
 
-##AutoRenewable purchases workflow:
+# AutoRenewable purchases workflow:
 
 Parent (**P1**) buys a pack and then apple sends a receipt(**R1**) in response to app, then app sends it to server using **API:saveStudentAndGradePurchasePath** (with apple_product_id and student_id)  
 
@@ -28,6 +28,8 @@ If we parse receipt on app, format is like **R1**:
     "unique-vendor-identifier" = "A82FBF52-40F5-44F3-AB2E-94F30662D481";  
     "web-order-line-item-id" = 1000000029990854;  
 }  
+  
+## STEP1 First time grade_acesses for student  
 
 1. As we can see in above **R1**, there is **original_transaction_id** (**OT1**) and transaction_id(**T1**) for the purchase. So this **OT1** (**original_transaction_id**) remains same for every product of a single family for a particular apple_id.  
 It never changes, even after expiration of product and renewing it again doesn't change it, only transaction_id changes in every receipt.  
@@ -51,7 +53,7 @@ Send it to the production environment instead.
 
 4. if code is 21001, then server creates a money transaction, and then grants grade_accesses to corresponding user.  
 
-Now we need to understand how grade_accesses gets renewed when subscription gets renewed itself.  
+## STEP-2 Updation of grade_accesses after auto renewing of subscription 
 
 In Parent Lite APP: On every app launch, we call **restoreCompletedTransactions** to request all receipts from AppleServer.  
 
@@ -61,8 +63,8 @@ In Parent Lite APP: On every app launch, we call **restoreCompletedTransactions*
 
 3. Other than this, sometimes we send receipts using old **API:saveStudentAndGradePurchasePath** too.
 
-How server response to **API:processApplePaymentReceiptPath**
+## How server response to **API:processApplePaymentReceiptPath**
 
-How server response to **API:saveStudentAndGradePurchasePath**
+## How server response to **API:saveStudentAndGradePurchasePath**
 
 

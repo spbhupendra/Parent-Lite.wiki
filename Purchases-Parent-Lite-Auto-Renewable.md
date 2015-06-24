@@ -1,13 +1,12 @@
 Welcome to the Parent-Lite wiki!
 
-ParentLite purchases:
-v1.0.1 has NonRenewable and AutoRenewable purchases.
+v1.0.1 has AutoRenewable purchases.
 
 ##AutoRenewable purchases workflow:
 
 Parent (**P1**) buys a pack and then apple sends a receipt(**R1**) in response to app, then app sends it to server using **API:saveStudentAndGradePurchasePath** (with apple_product_id and student_id)  
 
-If we parse receipt on app, format is like R1:  
+If we parse receipt on app, format is like **R1**:  
 {  
     bid = "com.studypadinc.splashmath.parentApp";  
     bvrs = "1.1.2.0";  
@@ -30,7 +29,7 @@ If we parse receipt on app, format is like R1:
     "web-order-line-item-id" = 1000000029990854;  
 }  
 
-1. As we can see in above R1, there is **original_transaction_id** (**OT1**) and transaction_id(**T1**) for the purchase. So this **OT1** (**original_transaction_id**) remains same for every product of a single family for a particular apple_id.  
+1. As we can see in above **R1**, there is **original_transaction_id** (**OT1**) and transaction_id(**T1**) for the purchase. So this **OT1** (**original_transaction_id**) remains same for every product of a single family for a particular apple_id.  
 It never changes, even after expiration of product and renewing it again doesn't change it, only transaction_id changes in every receipt.  
 
 2. This **original_transaction_id** helps in mapping of a particular student to respective product purchased.  

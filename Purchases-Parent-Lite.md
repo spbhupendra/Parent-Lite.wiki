@@ -6,7 +6,8 @@ v1.0.1 has AutoRenewable purchases.
 
 Parent (**P1**) buys a pack and then apple sends a receipt(**R1**) in response to app, then app sends it to server using **API:saveStudentAndGradePurchasePath** (with apple_product_id and student_id)  
 
-If we parse receipt on app, format is like **R1**:  
+If we parse receipt on app, format is like **R1**: 
+```
 {  
     bid = "com.studypadinc.splashmath.parentApp";  
     bvrs = "1.1.2.0";  
@@ -28,7 +29,9 @@ If we parse receipt on app, format is like **R1**:
     "unique-vendor-identifier" = "A82FBF52-40F5-44F3-AB2E-94F30662D481";  
     "web-order-line-item-id" = 1000000029990854;  
 }  
-  
+
+```
+ 
 ### STEP-1: Creation of grade_accesses just after Purchase  
 
 1. As we can see in above **R1**, there is **original_transaction_id** (**OT1**) and transaction_id(**T1**) for the purchase. So this **OT1** (**original_transaction_id**) remains same for every product of a single family for a particular apple_id.  

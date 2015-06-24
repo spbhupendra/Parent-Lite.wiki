@@ -29,7 +29,7 @@ If we parse receipt on app, format is like **R1**:
     "web-order-line-item-id" = 1000000029990854;  
 }  
   
-## STEP1 First time grade_acesses for student  
+### STEP-1: Creation of grade_accesses just after Purchase  
 
 1. As we can see in above **R1**, there is **original_transaction_id** (**OT1**) and transaction_id(**T1**) for the purchase. So this **OT1** (**original_transaction_id**) remains same for every product of a single family for a particular apple_id.  
 It never changes, even after expiration of product and renewing it again doesn't change it, only transaction_id changes in every receipt.  
@@ -53,7 +53,7 @@ Send it to the production environment instead.
 
 4. if code is 21001, then server creates a money transaction, and then grants grade_accesses to corresponding user.  
 
-## STEP-2 Updation of grade_accesses after auto renewing of subscription 
+### STEP-2 Updation of grade_accesses after auto renewing of subscription 
 
 In Parent Lite APP: On every app launch, we call **restoreCompletedTransactions** to request all receipts from AppleServer.  
 

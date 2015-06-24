@@ -8,27 +8,27 @@ v1.0.1 has NonRenewable and AutoRenewable purchases.
 1. Parent (**P1**) buys a pack and then apple sends a receipt(**R1**) in response to app, then app sends it to server using **API:saveStudentAndGradePurchasePath** (with apple_product_id and student_id)  
 
 If we parse receipt on app, format is like R1:  
-{
-    bid = "com.studypadinc.splashmath.parentApp";
-    bvrs = "1.1.2.0";
-    "expires-date" = 1434977226236;
-    "expires-date-formatted" = "2015-06-22 12:47:06 Etc/GMT";
-    "expires-date-formatted-pst" = "2015-06-22 05:47:06 America/Los_Angeles";
-    "item-id" = 999272947;
-    "original-purchase-date" = "2015-06-22 12:42:07 Etc/GMT";
-    "original-purchase-date-ms" = 1434976927490;
-    "original-purchase-date-pst" = "2015-06-22 05:42:07 America/Los_Angeles";
-    "**original-transaction-id**" = 1000000160313409;
-    "product-id" = "com.studypadinc.splashmath.parentApp.ar_tier_10";
-    "purchase-date" = "2015-06-22 12:42:06 Etc/GMT";
-    "purchase-date-ms" = 1434976926236;
-    "purchase-date-pst" = "2015-06-22 05:42:06 America/Los_Angeles";
-    quantity = 1;
-    "**transaction-id**" = 1000000160313409;
-    "unique-identifier" = 0049e47974f838c0d0f7593473d75b9f1d7278d9;
-    "unique-vendor-identifier" = "A82FBF52-40F5-44F3-AB2E-94F30662D481";
-    "web-order-line-item-id" = 1000000029990854;
-}
+{  
+    bid = "com.studypadinc.splashmath.parentApp";  
+    bvrs = "1.1.2.0";  
+    "expires-date" = 1434977226236;  
+    "expires-date-formatted" = "2015-06-22 12:47:06 Etc/GMT";  
+    "expires-date-formatted-pst" = "2015-06-22 05:47:06 America/Los_Angeles";  
+    "item-id" = 999272947;  
+    "original-purchase-date" = "2015-06-22 12:42:07 Etc/GMT";  
+    "original-purchase-date-ms" = 1434976927490;  
+    "original-purchase-date-pst" = "2015-06-22 05:42:07 America/Los_Angeles";  
+    "**original-transaction-id**" = 1000000160313409;  
+    "product-id" = "com.studypadinc.splashmath.parentApp.ar_tier_10";  
+    "purchase-date" = "2015-06-22 12:42:06 Etc/GMT";  
+    "purchase-date-ms" = 1434976926236;  
+    "purchase-date-pst" = "2015-06-22 05:42:06 America/Los_Angeles";  
+    quantity = 1;  
+    "**transaction-id**" = 1000000160313409;  
+    "unique-identifier" = 0049e47974f838c0d0f7593473d75b9f1d7278d9;  
+    "unique-vendor-identifier" = "A82FBF52-40F5-44F3-AB2E-94F30662D481";  
+    "web-order-line-item-id" = 1000000029990854;  
+}  
 2. As we can see in above R1, there is **original_transaction_id** (**OT1**) and transaction_id(**T1**) for the purchase. So this **OT1** (**original_transaction_id**) remains same for every product of a single family for a particular apple_id.  
 It never changes, even after expiration of product and renewing it again doesn't change it, only transaction_id changes in every receipt.  
 

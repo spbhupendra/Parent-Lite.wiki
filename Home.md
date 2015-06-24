@@ -29,6 +29,7 @@ If we parse receipt on app, format is like R1:
     "unique-vendor-identifier" = "A82FBF52-40F5-44F3-AB2E-94F30662D481";  
     "web-order-line-item-id" = 1000000029990854;  
 }  
+
 2. As we can see in above R1, there is **original_transaction_id** (**OT1**) and transaction_id(**T1**) for the purchase. So this **OT1** (**original_transaction_id**) remains same for every product of a single family for a particular apple_id.  
 It never changes, even after expiration of product and renewing it again doesn't change it, only transaction_id changes in every receipt.  
 

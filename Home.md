@@ -5,9 +5,9 @@ v1.0.1 has NonRenewable and AutoRenewable purchases.
 
 ##AutoRenewable purchases workflow:
 
-1. Parent (**P1**) buys a pack and then apple sends a receipt(**R1**) in response to app, then app sends it to server using **API:saveStudentAndGradePurchasePath** (with apple_product_id and student_id)
+1. Parent (**P1**) buys a pack and then apple sends a receipt(**R1**) in response to app, then app sends it to server using **API:saveStudentAndGradePurchasePath** (with apple_product_id and student_id)  
 
-if we parse receipt on app, format is like R1:
+If we parse receipt on app, format is like R1:
 {
     bid = "com.studypadinc.splashmath.parentApp";
     bvrs = "1.1.2.0";
@@ -35,18 +35,18 @@ It never changes, even after expiration of product and renewing it again doesn't
 3. This **original_transaction_id** helps in mapping of a particular student to respective product purchased.
 
 4. After sending Receipt (**R1**) to server, server verifies receipt with Apple Server if its valid or not. Apple send following response codes to server:
-*  21000 - The App Store could not read the JSON object you provided.
-*  21001 - Valid Receipt and renew subscription
-*  21002 - The data in the receipt-data property was malformed or missing.
-*  21003 - The receipt could not be authenticated.
-*  21004 - The shared secret you provided does not match the shared secret on file for your account.
-*          Only returned for iOS 6 style transaction receipts for auto-renewable subscriptions.
-*  21005 - The receipt server is not currently available.
-*  21006 - This receipt is valid but the subscription has expired. When this status code is returned to your server,
-*                    the receipt data is also decoded and returned as part of the response.
-*                    Only returned for iOS 6 style transaction receipts for auto-renewable subscriptions.
-*  21007 - This receipt is from the test environment, but it was sent to the production environment for        verification. Send it to the test environment instead.
-*  21008 - This receipt is from the production environment, but it was sent to the test environment for verification. Send it to the production environment instead.
+  21000 - The App Store could not read the JSON object you provided.  
+  21001 - Valid Receipt and renew subscription
+  21002 - The data in the receipt-data property was malformed or missing.
+  21003 - The receipt could not be authenticated.
+  21004 - The shared secret you provided does not match the shared secret on file for your account.
+          Only returned for iOS 6 style transaction receipts for auto-renewable subscriptions.
+  21005 - The receipt server is not currently available.
+  21006 - This receipt is valid but the subscription has expired. When this status code is returned to your server,
+                    the receipt data is also decoded and returned as part of the response.
+                    Only returned for iOS 6 style transaction receipts for auto-renewable subscriptions.
+  21007 - This receipt is from the test environment, but it was sent to the production environment for        verification. Send it to the test environment instead.
+  21008 - This receipt is from the production environment, but it was sent to the test environment for verification. Send it to the production environment instead.
 
 5. if code is 21001, then server creates a money transaction, and then grants grade_accesses to corresponding user. 
 

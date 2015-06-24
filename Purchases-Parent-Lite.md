@@ -59,7 +59,7 @@ In Parent Lite APP: On every app launch, we call **restoreCompletedTransactions*
 
 1. We have one table called '**apple_payment_transactions**' (only in app, not on server). Save entry for every receipt we get from apple server with columns: **original_transaction_id**, **transaction_id**, **verified**. Also save the receipt data in UserDefaults with key: transaction_receipt_'**transaction_id**' and value as receipt data.
 
-2. On every app launch, send all unverified receipts to server using API:**processApplePaymentReceiptPath**, and set verified column to yes in table '**apple_payment_transactions**' if server processed the receipt successfully.  
+2. On every app launch, send all unverified receipts to server using API:**processApplePaymentReceiptPath**, and set verified column to yes in table '**apple_payment_transactions**' if server processes the receipt successfully.  
 
 3. Other than this, sometimes we send receipts using old **API:saveStudentAndGradePurchasePath** too.
 

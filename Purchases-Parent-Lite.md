@@ -63,8 +63,8 @@ In Parent Lite APP: On every app launch, we call **restoreCompletedTransactions*
 
 3. Other than this, sometimes we send receipts using old **API:saveStudentAndGradePurchasePath** too.
 
-### How server response to API:**processApplePaymentReceiptPath**
+#### How server response to API: **processApplePaymentReceiptPath**
 
-### How server response to API:**saveStudentAndGradePurchasePath**
+#### How server response to API: **saveStudentAndGradePurchasePath**
 
 

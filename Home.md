@@ -5,7 +5,7 @@ v1.0.1 has NonRenewable and AutoRenewable purchases.
 
 ##AutoRenewable purchases workflow:
 
-1. Parent (**P1**) buys a pack and then apple sends a receipt(**R1**) in response to app, then app sends it to server using **API:saveStudentAndGradePurchasePath** (with apple_product_id and student_id)  
+Parent (**P1**) buys a pack and then apple sends a receipt(**R1**) in response to app, then app sends it to server using **API:saveStudentAndGradePurchasePath** (with apple_product_id and student_id)  
 
 If we parse receipt on app, format is like R1:  
 {  
@@ -30,12 +30,12 @@ If we parse receipt on app, format is like R1:
     "web-order-line-item-id" = 1000000029990854;  
 }  
 
-2. As we can see in above R1, there is **original_transaction_id** (**OT1**) and transaction_id(**T1**) for the purchase. So this **OT1** (**original_transaction_id**) remains same for every product of a single family for a particular apple_id.  
+1. As we can see in above R1, there is **original_transaction_id** (**OT1**) and transaction_id(**T1**) for the purchase. So this **OT1** (**original_transaction_id**) remains same for every product of a single family for a particular apple_id.  
 It never changes, even after expiration of product and renewing it again doesn't change it, only transaction_id changes in every receipt.  
 
-3. This **original_transaction_id** helps in mapping of a particular student to respective product purchased.  
+2. This **original_transaction_id** helps in mapping of a particular student to respective product purchased.  
 
-4. After sending Receipt (**R1**) to server, server verifies receipt with Apple Server if its valid or not. Apple send following response codes to server:  
+3. After sending Receipt (**R1**) to server, server verifies receipt with Apple Server if its valid or not. Apple send following response codes to server:  
   21000 - The App Store could not read the JSON object you provided.  
   21001 - Valid Receipt and renew subscription  
   21002 - The data in the receipt-data property was malformed or missing.  
@@ -50,7 +50,7 @@ It never changes, even after expiration of product and renewing it again doesn't
   21008 - This receipt is from the production environment, but it was sent to the test environment for verification.  
 Send it to the production environment instead.  
 
-5. if code is 21001, then server creates a money transaction, and then grants grade_accesses to corresponding user.  
+4. if code is 21001, then server creates a money transaction, and then grants grade_accesses to corresponding user.  
 
 Now we need to understand how grade_accesses gets renewed when subscription gets renewed itself.  
 

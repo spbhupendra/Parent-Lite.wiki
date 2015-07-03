@@ -1,5 +1,5 @@
 
-**This not maintained** find updated @ [Splashmath wiki](https://github.com/StudyPad/Web/wiki/Purchases-Parent-Lite)
+**This not maintained**, find updated @ [Splashmath wiki](https://github.com/StudyPad/Web/wiki/Purchases-Parent-Lite)
 =========================
 
 <br><br><br>

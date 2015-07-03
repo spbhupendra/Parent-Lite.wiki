@@ -1,3 +1,10 @@
+
+**This not maintained** find updated @ [Splashmath wiki](https://github.com/StudyPad/Web/wiki/Purchases-Parent-Lite)
+=========================
+
+<br><br><br>
+
+
 Welcome to the Parent-Lite wiki!
 
 v1.0.1 has AutoRenewable purchases.
